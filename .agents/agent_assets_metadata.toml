@@ -1,0 +1,80 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "92TYJ1ACVRoeEttsK_B8w"
+uri = "file://artifacts/kochikar/public/images/hero.png"
+type = "image"
+title = "Hero background"
+
+[[generated]]
+id = "ncNXgBrO9Vx43k2QcCm2l"
+uri = "file://artifacts/kochikar/public/images/about.png"
+type = "image"
+title = "About section image"
+
+[[generated]]
+id = "XHIabsBCoVMo-TGQMSzVw"
+uri = "file://artifacts/kochikar/public/images/erachi-chore.png"
+type = "image"
+title = "Erachi Chore"
+
+[[generated]]
+id = "FzYvXyBq6IcsAYdTkXnos"
+uri = "file://artifacts/kochikar/public/images/alfahm.png"
+type = "image"
+title = "Alfahm Chicken"
+
+[[generated]]
+id = "fglvcpUVGkfP0J-ORkTdy"
+uri = "file://artifacts/kochikar/public/images/porotta-beef.png"
+type = "image"
+title = "Porotta Beef"
+
+[[generated]]
+id = "ccyR4r54weVHgQLioOh9W"
+uri = "file://artifacts/kochikar/public/images/kannur-cocktail.png"
+type = "image"
+title = "Kannur Cocktail"
+
+[[generated]]
+id = "U3SmjjoSk1LQ1FEXiLOR5"
+uri = "file://artifacts/kochikar/public/images/pale-shake.png"
+type = "image"
+title = "Pale Shake"
+
+[[generated]]
+id = "dsdL9WOPCcfUZ6uUwXQdY"
+uri = "file://artifacts/kochikar/public/images/gallery-1.png"
+type = "image"
+title = "Gallery 1"
+
+[[generated]]
+id = "0dvSK9KgV_NgNSuO8Cm4o"
+uri = "file://artifacts/kochikar/public/images/gallery-2.png"
+type = "image"
+title = "Gallery 2"
+
+[[generated]]
+id = "0ijkAEpZVSYaNKZKe8Jbl"
+uri = "file://artifacts/kochikar/public/images/gallery-3.png"
+type = "image"
+title = "Gallery 3"
+
+[[generated]]
+id = "xhg7uY2MbopBazfAj_3z6"
+uri = "file://artifacts/kochikar/public/images/gallery-4.png"
+type = "image"
+title = "Gallery 4"
+
+[[generated]]
+id = "wjjQjKi8uyiaknOcp_WZM"
+uri = "file://artifacts/kochikar/public/images/gallery-5.png"
+type = "image"
+title = "Gallery 5"
+
+[[generated]]
+id = "7DjQgpfeiYz22ZjN_RyFb"
+uri = "file://artifacts/kochikar/public/images/gallery-6.png"
+type = "image"
+title = "Gallery 6"
