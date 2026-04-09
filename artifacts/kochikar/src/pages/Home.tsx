@@ -1,472 +1,770 @@
 import { useEffect, useState } from "react";
-import { Menu, X, MapPin, Phone, Mail, Instagram, Clock } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { SiWhatsapp } from "react-icons/si";
+import { SiWhatsapp, SiInstagram } from "react-icons/si";
+
+const NAV_LINKS = ["About", "Menu", "Experience", "Contact"];
+
+const SIGNATURE = [
+  {
+    name: "Erachi Chore",
+    sub: "Slow-cooked lamb rice · Kerala spices · saffron broth",
+  },
+  {
+    name: "Alfahm",
+    sub: "Charcoal-grilled chicken · Arabian marinade · garlic sauce",
+  },
+  {
+    name: "Kannur Cocktail",
+    sub: "Coconut water · rose syrup · lime · lychee",
+  },
+  {
+    name: "Coconut Pale Shake",
+    sub: "House coconut milk · palm jaggery · cardamom",
+  },
+];
+
+const MENU: { category: string; items: { name: string; price: string }[] }[] = [
+  {
+    category: "Starters",
+    items: [
+      { name: "Samosa", price: "12" },
+      { name: "Hummus & Pita", price: "18" },
+      { name: "Mutton Cutlet", price: "22" },
+      { name: "Mezze Platter", price: "35" },
+      { name: "Kochikar Soup", price: "15" },
+    ],
+  },
+  {
+    category: "Main Course",
+    items: [
+      { name: "Erachi Chore", price: "65" },
+      { name: "Alfahm — Full", price: "75" },
+      { name: "Alfahm — Half", price: "45" },
+      { name: "Mandi Lamb", price: "85" },
+      { name: "Kerala Fish Curry", price: "55" },
+      { name: "Chicken Biryani", price: "42" },
+      { name: "Mutton Biryani", price: "55" },
+    ],
+  },
+  {
+    category: "Breads",
+    items: [
+      { name: "Kerala Porotta", price: "8" },
+      { name: "Arabic Khubz", price: "6" },
+      { name: "Naan", price: "7" },
+      { name: "Peshwari Naan", price: "9" },
+    ],
+  },
+  {
+    category: "Curries",
+    items: [
+      { name: "Beef Curry", price: "38" },
+      { name: "Chicken Masala", price: "32" },
+      { name: "Paneer Tikka Masala", price: "30" },
+      { name: "Dal Tadka", price: "22" },
+      { name: "Kerala Egg Roast", price: "25" },
+    ],
+  },
+  {
+    category: "Drinks",
+    items: [
+      { name: "Coconut Pale Shake", price: "18" },
+      { name: "Kannur Cocktail", price: "16" },
+      { name: "Mango Lassi", price: "14" },
+      { name: "Masala Chai", price: "8" },
+      { name: "Fresh Juice", price: "12" },
+    ],
+  },
+];
 
 export default function Home() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState("Starters");
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollTo = (id: string) => {
-    setMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  const goto = (id: string) => {
+    setMenuOpen(false);
+    document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/20">
-      {/* Navigation */}
+    <div className="min-h-screen bg-background text-foreground" style={{ fontFamily: "'Inter', sans-serif" }}>
+
+      {/* ── NAV ─────────────────────────────────────────────── */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-transparent ${
-          isScrolled ? "bg-background/95 backdrop-blur-sm border-border py-4" : "bg-transparent py-8"
-        }`}
+        className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+        style={{
+          backgroundColor: scrolled ? "hsl(45 30% 97% / 0.96)" : "transparent",
+          borderBottom: scrolled ? "1px solid hsl(38 18% 88%)" : "none",
+          backdropFilter: scrolled ? "blur(12px)" : "none",
+        }}
       >
-        <div className="container mx-auto px-8 md:px-16 flex justify-between items-center">
-          <a
-            href="#"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
+        <div className="max-w-6xl mx-auto px-8 md:px-16 flex items-center justify-between h-16">
+          {/* Logo */}
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            style={{
+              fontFamily: "'Cormorant', serif",
+              fontWeight: 300,
+              fontSize: "1.25rem",
+              letterSpacing: "0.25em",
+              color: "hsl(0 0% 12%)",
             }}
-            className={`text-xl md:text-2xl font-serif tracking-[0.2em] transition-colors duration-500 ${isScrolled ? "text-foreground" : "text-background"}`}
           >
             KOCHIKAR
-          </a>
+          </button>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-12">
-            {["About", "Menu", "Order", "Gallery", "Reviews", "Contact"].map((item) => (
+          {/* Desktop links */}
+          <div className="hidden md:flex items-center gap-10">
+            {NAV_LINKS.map((l) => (
               <button
-                key={item}
-                onClick={() => scrollTo(item.toLowerCase())}
-                className={`text-xs uppercase tracking-[0.15em] transition-colors duration-300 hover:text-primary ${isScrolled ? "text-foreground" : "text-background/90"}`}
+                key={l}
+                onClick={() => goto(l)}
+                style={{
+                  fontSize: "0.68rem",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: "hsl(0 0% 38%)",
+                  fontWeight: 400,
+                  transition: "color 0.2s",
+                }}
+                onMouseEnter={e => (e.currentTarget.style.color = "hsl(0 0% 12%)")}
+                onMouseLeave={e => (e.currentTarget.style.color = "hsl(0 0% 38%)")}
               >
-                {item}
+                {l}
               </button>
             ))}
             <a
               href="https://instagram.com/kochikar"
               target="_blank"
               rel="noopener noreferrer"
-              className={`transition-colors duration-300 hover:text-primary ${isScrolled ? "text-foreground" : "text-background/90"}`}
+              style={{ color: "hsl(0 0% 50%)", transition: "color 0.2s" }}
+              onMouseEnter={e => (e.currentTarget.style.color = "hsl(0 0% 12%)")}
+              onMouseLeave={e => (e.currentTarget.style.color = "hsl(0 0% 50%)")}
             >
-              <Instagram size={16} strokeWidth={1.5} />
+              <SiInstagram size={14} />
             </a>
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile toggle */}
           <button
-            className={`md:hidden transition-colors duration-500 ${isScrolled ? "text-foreground" : "text-background"}`}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden"
+            onClick={() => setMenuOpen(!menuOpen)}
+            style={{ fontSize: "0.65rem", letterSpacing: "0.15em", color: "hsl(0 0% 38%)" }}
           >
-            {mobileMenuOpen ? <X size={24} strokeWidth={1} /> : <Menu size={24} strokeWidth={1} />}
+            {menuOpen ? "CLOSE" : "MENU"}
           </button>
         </div>
 
-        {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 bg-background border-t border-border py-8 px-8 flex flex-col space-y-6">
-            {["About", "Menu", "Order", "Gallery", "Reviews", "Contact"].map((item) => (
+        {/* Mobile drawer */}
+        {menuOpen && (
+          <div
+            style={{
+              backgroundColor: "hsl(45 30% 97%)",
+              borderTop: "1px solid hsl(38 18% 88%)",
+              padding: "2rem 2rem",
+            }}
+          >
+            {NAV_LINKS.map((l) => (
               <button
-                key={item}
-                onClick={() => scrollTo(item.toLowerCase())}
-                className="text-left text-sm uppercase tracking-[0.15em] text-foreground/80 hover:text-primary transition-colors"
+                key={l}
+                onClick={() => goto(l)}
+                style={{
+                  display: "block",
+                  width: "100%",
+                  textAlign: "left",
+                  padding: "0.75rem 0",
+                  fontSize: "0.75rem",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: "hsl(0 0% 30%)",
+                  borderBottom: "1px solid hsl(38 18% 92%)",
+                }}
               >
-                {item}
+                {l}
               </button>
             ))}
           </div>
         )}
       </nav>
 
-      {/* Floating Buttons */}
+      {/* ── HERO ─────────────────────────────────────────────── */}
+      <section
+        style={{
+          minHeight: "100vh",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "0 2rem",
+          textAlign: "center",
+          position: "relative",
+          background: "hsl(45 30% 97%)",
+        }}
+      >
+        {/* Very subtle decorative line */}
+        <div style={{ width: "1px", height: "60px", backgroundColor: "hsl(40 50% 65%)", marginBottom: "3rem", opacity: 0.5 }} />
+
+        <p
+          style={{
+            fontSize: "0.65rem",
+            letterSpacing: "0.3em",
+            textTransform: "uppercase",
+            color: "hsl(40 50% 45%)",
+            marginBottom: "2rem",
+            fontWeight: 400,
+          }}
+        >
+          Kerala — Arabia — Warsaw
+        </p>
+
+        <h1
+          style={{
+            fontFamily: "'Cormorant', serif",
+            fontWeight: 300,
+            fontSize: "clamp(4rem, 12vw, 9rem)",
+            lineHeight: 1,
+            letterSpacing: "0.08em",
+            color: "hsl(0 0% 10%)",
+            marginBottom: "2rem",
+          }}
+        >
+          KOCHIKAR
+        </h1>
+
+        <p
+          style={{
+            fontFamily: "'Cormorant', serif",
+            fontStyle: "italic",
+            fontWeight: 300,
+            fontSize: "clamp(1.1rem, 2.5vw, 1.4rem)",
+            color: "hsl(0 0% 45%)",
+            marginBottom: "3.5rem",
+            letterSpacing: "0.02em",
+          }}
+        >
+          The Refined Taste of Two Worlds
+        </p>
+
+        <button
+          onClick={() => goto("Menu")}
+          data-testid="button-view-menu"
+          style={{
+            fontSize: "0.65rem",
+            letterSpacing: "0.22em",
+            textTransform: "uppercase",
+            padding: "0.9rem 2.5rem",
+            border: "1px solid hsl(0 0% 22%)",
+            background: "transparent",
+            color: "hsl(0 0% 15%)",
+            cursor: "pointer",
+            transition: "all 0.25s",
+          }}
+          onMouseEnter={e => {
+            (e.currentTarget as HTMLButtonElement).style.background = "hsl(0 0% 12%)";
+            (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 30% 97%)";
+          }}
+          onMouseLeave={e => {
+            (e.currentTarget as HTMLButtonElement).style.background = "transparent";
+            (e.currentTarget as HTMLButtonElement).style.color = "hsl(0 0% 15%)";
+          }}
+        >
+          View Menu
+        </button>
+
+        <div style={{ width: "1px", height: "60px", backgroundColor: "hsl(40 50% 65%)", marginTop: "3rem", opacity: 0.5 }} />
+      </section>
+
+      {/* ── ABOUT ────────────────────────────────────────────── */}
+      <section
+        id="about"
+        style={{
+          padding: "8rem 2rem",
+          maxWidth: "860px",
+          margin: "0 auto",
+          textAlign: "center",
+        }}
+      >
+        <p
+          style={{
+            fontSize: "0.62rem",
+            letterSpacing: "0.3em",
+            textTransform: "uppercase",
+            color: "hsl(40 50% 45%)",
+            marginBottom: "2.5rem",
+          }}
+        >
+          About
+        </p>
+        <p
+          style={{
+            fontFamily: "'Cormorant', serif",
+            fontWeight: 300,
+            fontSize: "clamp(1.5rem, 3vw, 2rem)",
+            lineHeight: 1.65,
+            color: "hsl(0 0% 18%)",
+            letterSpacing: "0.01em",
+          }}
+        >
+          Born at the crossroads of two great culinary traditions — the spice-rich backwaters of Kerala and the fragrant hearths of the Arabian Peninsula — Kochikar brings together the finest of both worlds. Every dish is a quiet conversation between cultures, prepared with care, served without ceremony.
+        </p>
+      </section>
+
+      {/* Full-width thin rule */}
+      <div style={{ height: "1px", backgroundColor: "hsl(38 18% 88%)", maxWidth: "480px", margin: "0 auto" }} />
+
+      {/* ── SIGNATURE DISHES ─────────────────────────────────── */}
+      <section
+        style={{
+          padding: "8rem 2rem",
+          maxWidth: "760px",
+          margin: "0 auto",
+        }}
+      >
+        <p
+          style={{
+            fontSize: "0.62rem",
+            letterSpacing: "0.3em",
+            textTransform: "uppercase",
+            color: "hsl(40 50% 45%)",
+            marginBottom: "4rem",
+            textAlign: "center",
+          }}
+        >
+          Signature
+        </p>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: "0" }}>
+          {SIGNATURE.map((dish, i) => (
+            <div
+              key={i}
+              data-testid={`dish-${i}`}
+              style={{
+                padding: "2.5rem 0",
+                borderBottom: i < SIGNATURE.length - 1 ? "1px solid hsl(38 18% 90%)" : "none",
+                display: "flex",
+                flexDirection: "column",
+                gap: "0.4rem",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Cormorant', serif",
+                  fontWeight: 400,
+                  fontSize: "clamp(1.4rem, 3vw, 1.75rem)",
+                  color: "hsl(0 0% 12%)",
+                  letterSpacing: "0.01em",
+                }}
+              >
+                {dish.name}
+              </span>
+              <span
+                style={{
+                  fontSize: "0.78rem",
+                  color: "hsl(0 0% 52%)",
+                  letterSpacing: "0.04em",
+                  fontWeight: 300,
+                }}
+              >
+                {dish.sub}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── MENU ─────────────────────────────────────────────── */}
+      <section
+        id="menu"
+        style={{
+          padding: "6rem 2rem 8rem",
+          backgroundColor: "hsl(45 25% 95%)",
+        }}
+      >
+        <div style={{ maxWidth: "760px", margin: "0 auto" }}>
+          <p
+            style={{
+              fontSize: "0.62rem",
+              letterSpacing: "0.3em",
+              textTransform: "uppercase",
+              color: "hsl(40 50% 45%)",
+              marginBottom: "3.5rem",
+              textAlign: "center",
+            }}
+          >
+            Menu
+          </p>
+
+          {/* Category tabs */}
+          <div
+            style={{
+              display: "flex",
+              gap: "2rem",
+              marginBottom: "3rem",
+              overflowX: "auto",
+              paddingBottom: "0.5rem",
+              justifyContent: "center",
+            }}
+          >
+            {MENU.map((cat) => (
+              <button
+                key={cat.category}
+                onClick={() => setActiveCategory(cat.category)}
+                data-testid={`tab-${cat.category}`}
+                style={{
+                  fontSize: "0.62rem",
+                  letterSpacing: "0.2em",
+                  textTransform: "uppercase",
+                  color: activeCategory === cat.category ? "hsl(0 0% 12%)" : "hsl(0 0% 55%)",
+                  background: "none",
+                  border: "none",
+                  borderBottom: activeCategory === cat.category ? "1px solid hsl(40 50% 40%)" : "1px solid transparent",
+                  paddingBottom: "0.4rem",
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                  transition: "all 0.2s",
+                  fontWeight: activeCategory === cat.category ? 400 : 300,
+                }}
+              >
+                {cat.category}
+              </button>
+            ))}
+          </div>
+
+          {/* Items */}
+          {MENU.filter((cat) => cat.category === activeCategory).map((cat) => (
+            <div key={cat.category} style={{ display: "flex", flexDirection: "column", gap: "0" }}>
+              {cat.items.map((item, i) => (
+                <div
+                  key={i}
+                  style={{
+                    display: "flex",
+                    alignItems: "baseline",
+                    justifyContent: "space-between",
+                    padding: "1.1rem 0",
+                    borderBottom: "1px solid hsl(38 18% 90%)",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "'Cormorant', serif",
+                      fontWeight: 300,
+                      fontSize: "1.1rem",
+                      color: "hsl(0 0% 15%)",
+                      letterSpacing: "0.01em",
+                    }}
+                  >
+                    {item.name}
+                  </span>
+                  <span
+                    style={{
+                      fontSize: "0.78rem",
+                      color: "hsl(0 0% 45%)",
+                      letterSpacing: "0.04em",
+                      fontWeight: 300,
+                      whiteSpace: "nowrap",
+                      marginLeft: "1rem",
+                    }}
+                  >
+                    {item.price} zł
+                  </span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── EXPERIENCE ───────────────────────────────────────── */}
+      <section
+        id="experience"
+        style={{
+          padding: "10rem 2rem",
+          textAlign: "center",
+          maxWidth: "680px",
+          margin: "0 auto",
+        }}
+      >
+        <p
+          style={{
+            fontFamily: "'Cormorant', serif",
+            fontStyle: "italic",
+            fontWeight: 300,
+            fontSize: "clamp(1.6rem, 3.5vw, 2.2rem)",
+            lineHeight: 1.6,
+            color: "hsl(0 0% 20%)",
+            letterSpacing: "0.01em",
+          }}
+        >
+          "Where Kerala's backwaters meet the Arabian desert — two culinary heritages, one table."
+        </p>
+        <div style={{ width: "32px", height: "1px", backgroundColor: "hsl(40 50% 50%)", margin: "2.5rem auto 0" }} />
+      </section>
+
+      {/* ── ORDER ────────────────────────────────────────────── */}
+      <section
+        style={{
+          padding: "5rem 2rem 7rem",
+          backgroundColor: "hsl(45 25% 95%)",
+          textAlign: "center",
+        }}
+      >
+        <p
+          style={{
+            fontSize: "0.62rem",
+            letterSpacing: "0.3em",
+            textTransform: "uppercase",
+            color: "hsl(40 50% 45%)",
+            marginBottom: "1rem",
+          }}
+        >
+          Order Online
+        </p>
+        <p
+          style={{
+            fontSize: "0.72rem",
+            color: "hsl(0 0% 55%)",
+            letterSpacing: "0.06em",
+            marginBottom: "2.5rem",
+          }}
+        >
+          Delivery in 30 – 45 minutes
+        </p>
+        <div style={{ display: "flex", gap: "1.5rem", justifyContent: "center", flexWrap: "wrap" }}>
+          {[
+            { label: "Bolt Food", url: "https://bolt.eu/food" },
+            { label: "Uber Eats", url: "https://www.ubereats.com" },
+          ].map((platform) => (
+            <a
+              key={platform.label}
+              href={platform.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid={`link-${platform.label.replace(" ", "-").toLowerCase()}`}
+              style={{
+                fontSize: "0.65rem",
+                letterSpacing: "0.2em",
+                textTransform: "uppercase",
+                padding: "0.85rem 2.2rem",
+                border: "1px solid hsl(0 0% 22%)",
+                color: "hsl(0 0% 15%)",
+                textDecoration: "none",
+                transition: "all 0.25s",
+                display: "inline-block",
+              }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLAnchorElement).style.background = "hsl(0 0% 12%)";
+                (e.currentTarget as HTMLAnchorElement).style.color = "hsl(45 30% 97%)";
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLAnchorElement).style.background = "transparent";
+                (e.currentTarget as HTMLAnchorElement).style.color = "hsl(0 0% 15%)";
+              }}
+            >
+              {platform.label}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* ── CONTACT ──────────────────────────────────────────── */}
+      <section
+        id="contact"
+        style={{
+          padding: "8rem 2rem",
+          maxWidth: "760px",
+          margin: "0 auto",
+        }}
+      >
+        <p
+          style={{
+            fontSize: "0.62rem",
+            letterSpacing: "0.3em",
+            textTransform: "uppercase",
+            color: "hsl(40 50% 45%)",
+            marginBottom: "4rem",
+            textAlign: "center",
+          }}
+        >
+          Find Us
+        </p>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "4rem",
+          }}
+          className="contact-grid"
+        >
+          {/* Details */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "2.5rem" }}>
+            {[
+              {
+                label: "Location",
+                value: "ul. Nowy Świat 12\n00-400 Warsaw, Poland",
+              },
+              {
+                label: "Hours",
+                value: "Monday – Sunday\n12:00 – 22:00",
+              },
+              {
+                label: "Reservations",
+                value: "+48 123 456 789",
+              },
+              {
+                label: "Email",
+                value: "info@kochikar.pl",
+              },
+            ].map((item) => (
+              <div key={item.label}>
+                <p
+                  style={{
+                    fontSize: "0.6rem",
+                    letterSpacing: "0.22em",
+                    textTransform: "uppercase",
+                    color: "hsl(40 50% 45%)",
+                    marginBottom: "0.5rem",
+                  }}
+                >
+                  {item.label}
+                </p>
+                <p
+                  style={{
+                    fontSize: "0.9rem",
+                    color: "hsl(0 0% 25%)",
+                    lineHeight: 1.7,
+                    whiteSpace: "pre-line",
+                    fontWeight: 300,
+                  }}
+                >
+                  {item.value}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Map */}
+          <div style={{ width: "100%", minHeight: "320px" }}>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d156388.35458578238!2d20.921787093750003!3d52.22967965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471ecc669a869f01%3A0x72f0be2a488aca76!2sWarsaw%2C%20Poland!5e0!3m2!1sen!2spl!4v1699000000000!5m2!1sen!2spl"
+              width="100%"
+              height="100%"
+              style={{ border: 0, filter: "grayscale(100%) contrast(0.85)", minHeight: "320px" }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ── FOOTER ───────────────────────────────────────────── */}
+      <footer
+        style={{
+          borderTop: "1px solid hsl(38 18% 88%)",
+          padding: "2.5rem 2rem",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1100px",
+            margin: "0 auto",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: "1rem",
+          }}
+        >
+          <span
+            style={{
+              fontFamily: "'Cormorant', serif",
+              fontWeight: 300,
+              fontSize: "1rem",
+              letterSpacing: "0.2em",
+              color: "hsl(0 0% 20%)",
+            }}
+          >
+            KOCHIKAR
+          </span>
+
+          <p
+            style={{
+              fontSize: "0.65rem",
+              color: "hsl(0 0% 58%)",
+              letterSpacing: "0.06em",
+            }}
+          >
+            &copy; 2024 Kochikar, Warsaw
+          </p>
+
+          <div style={{ display: "flex", gap: "1.25rem", alignItems: "center" }}>
+            <a
+              href="https://instagram.com/kochikar"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "hsl(0 0% 52%)", transition: "color 0.2s" }}
+              onMouseEnter={e => (e.currentTarget.style.color = "hsl(0 0% 12%)")}
+              onMouseLeave={e => (e.currentTarget.style.color = "hsl(0 0% 52%)")}
+            >
+              <SiInstagram size={14} />
+            </a>
+            <a
+              href="https://wa.me/48123456789"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "hsl(0 0% 52%)", transition: "color 0.2s" }}
+              onMouseEnter={e => (e.currentTarget.style.color = "hsl(0 0% 12%)")}
+              onMouseLeave={e => (e.currentTarget.style.color = "hsl(0 0% 52%)")}
+            >
+              <SiWhatsapp size={14} />
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      {/* ── FLOATING WHATSAPP ────────────────────────────────── */}
       <a
         href="https://wa.me/48123456789"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-8 left-8 z-40 bg-[#25D366] text-white p-3 rounded-full shadow-sm hover:scale-105 transition-transform"
+        data-testid="link-whatsapp"
+        style={{
+          position: "fixed",
+          bottom: "1.75rem",
+          left: "1.75rem",
+          width: "40px",
+          height: "40px",
+          borderRadius: "50%",
+          backgroundColor: "#25D366",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: "white",
+          boxShadow: "0 2px 12px rgba(0,0,0,0.1)",
+          transition: "transform 0.2s",
+          zIndex: 40,
+        }}
+        onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.08)")}
+        onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
       >
-        <SiWhatsapp size={20} />
+        <SiWhatsapp size={18} />
       </a>
 
-      {isScrolled && (
-        <button
-          onClick={() => scrollTo("order")}
-          className="fixed bottom-8 right-8 z-40 bg-transparent text-primary border border-primary/30 backdrop-blur-md px-6 py-3 rounded-full text-xs uppercase tracking-widest hover:bg-primary/5 transition-colors"
-        >
-          Order Now
-        </button>
-      )}
-
-      {/* Hero Section */}
-      <section
-        className="relative h-screen flex items-center justify-center overflow-hidden bg-foreground"
-      >
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/images/hero.png"
-            alt="Kochikar Restaurant Interior"
-            className="w-full h-full object-cover object-center animate-in fade-in duration-1000 opacity-90"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#FAFAF8] via-transparent to-transparent opacity-15" />
-        </div>
-
-        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto flex flex-col items-center pt-24">
-          <h1 className="text-6xl md:text-8xl lg:text-9xl font-serif text-background font-light tracking-[0.05em] mb-8 animate-in slide-in-from-bottom-8 duration-1000 delay-150 fill-mode-both drop-shadow-sm">
-            KOCHIKAR
-          </h1>
-          <p className="text-xl md:text-2xl font-serif italic text-background/90 font-light tracking-wide mb-16 animate-in slide-in-from-bottom-8 duration-1000 delay-300 fill-mode-both">
-            The Refined Taste of Two Worlds
-          </p>
-          <div className="flex flex-col sm:flex-row space-y-6 sm:space-y-0 sm:space-x-8 animate-in slide-in-from-bottom-8 duration-1000 delay-500 fill-mode-both">
-            <button
-              onClick={() => scrollTo("menu")}
-              className="text-xs uppercase tracking-[0.2em] text-background border border-background/30 px-10 py-4 hover:bg-background/5 transition-colors"
-            >
-              View Menu
-            </button>
-            <button
-              onClick={() => scrollTo("order")}
-              className="text-xs uppercase tracking-[0.2em] text-primary border border-primary/50 px-10 py-4 hover:bg-primary/5 transition-colors bg-background/5 backdrop-blur-sm"
-            >
-              Order Online
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="py-32 md:py-48 px-8 md:px-16 bg-background">
-        <div className="container mx-auto max-w-6xl">
-          <div className="flex flex-col md:flex-row items-center gap-24">
-            <div className="flex-1 space-y-12">
-              <h2 className="text-5xl md:text-6xl font-serif text-foreground font-light leading-tight tracking-wide">
-                A Tale of Two Coasts.
-              </h2>
-              <div className="space-y-8 max-w-md">
-                <p className="text-lg text-secondary leading-loose font-light">
-                  Born at the crossroads of two great culinary traditions — the spice-rich backwaters of Kerala and the fragrant hearths of the Arabian Peninsula — Kochikar brings together the finest of both worlds.
-                </p>
-                <p className="text-lg text-secondary leading-loose font-light">
-                  Every dish is a conversation between traditions, crafted with care in the heart of Poland. Welcome to a table where East meets East.
-                </p>
-              </div>
-            </div>
-            <div className="flex-1 w-full md:w-1/2">
-              <div className="aspect-[3/4] overflow-hidden">
-                <img
-                  src="/images/about.png"
-                  alt="Kochikar Ambience"
-                  className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Signature Menu Section */}
-      <section className="py-32 md:py-48 px-8 md:px-16 bg-card">
-        <div className="container mx-auto max-w-7xl">
-          <div className="text-center mb-24">
-            <h2 className="text-4xl md:text-5xl font-serif text-foreground font-light mb-8 tracking-wide">Signature Curations</h2>
-            <div className="h-[1px] w-12 bg-primary/40 mx-auto"></div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-24">
-            {[
-              {
-                name: "Kochi Special Erachi Chore",
-                desc: "Slow-cooked lamb rice, Kerala spices, golden saffron broth, crispy shallots",
-                img: "/images/erachi-chore.png"
-              },
-              {
-                name: "Alfahm Chicken",
-                desc: "Whole charcoal-grilled chicken, Arabian marinade, garlic sauce, flatbread",
-                img: "/images/alfahm.png"
-              },
-              {
-                name: "Kerala Porotta & Beef Fry",
-                desc: "Flaky layered bread, tender spiced beef, coconut-fried shallots",
-                img: "/images/porotta-beef.png"
-              },
-              {
-                name: "Kannur Cocktail",
-                desc: "Fresh coconut water, rose syrup, lime, mint, lychee — a signature non-alcoholic drink",
-                img: "/images/kannur-cocktail.png"
-              },
-              {
-                name: "Coconut Pale Shake",
-                desc: "House-made coconut milk, palm jaggery, cardamom ice cream, chilled",
-                img: "/images/pale-shake.png"
-              }
-            ].map((dish, i) => (
-              <div key={i} className="group cursor-pointer">
-                <div className="aspect-[4/5] overflow-hidden mb-8">
-                  <img 
-                    src={dish.img} 
-                    alt={dish.name} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out" 
-                  />
-                </div>
-                <div className="space-y-4 px-2">
-                  <h3 className="text-2xl font-serif text-foreground font-light tracking-wide">{dish.name}</h3>
-                  <p className="text-secondary text-base leading-relaxed font-light">{dish.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Full Menu Section */}
-      <section id="menu" className="py-32 md:py-48 px-8 md:px-16 bg-background">
-        <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-24">
-            <h2 className="text-4xl md:text-5xl font-serif text-foreground font-light mb-8 tracking-wide">The Menu</h2>
-            <div className="h-[1px] w-12 bg-primary/40 mx-auto"></div>
-          </div>
-
-          <Tabs defaultValue="starters" className="w-full">
-            <TabsList className="w-full flex flex-wrap justify-center gap-8 mb-24 h-auto bg-transparent border-none p-0">
-              {["Starters", "Main Course", "Breads", "Curries", "Drinks"].map((cat) => (
-                <TabsTrigger
-                  key={cat}
-                  value={cat.toLowerCase()}
-                  className="text-sm uppercase tracking-[0.15em] text-secondary data-[state=active]:text-foreground bg-transparent data-[state=active]:bg-transparent border-b border-transparent data-[state=active]:border-primary rounded-none px-0 py-2 data-[state=active]:shadow-none transition-colors"
-                >
-                  {cat}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-
-            {[
-              {
-                value: "starters",
-                items: [
-                  { name: "Samosa", price: "12" },
-                  { name: "Hummus & Pita", price: "18" },
-                  { name: "Mutton Cutlet", price: "22" },
-                  { name: "Mezze Platter", price: "35" },
-                  { name: "Kochikar Soup", price: "15" },
-                ]
-              },
-              {
-                value: "main course",
-                items: [
-                  { name: "Kochi Special Erachi Chore", price: "65" },
-                  { name: "Alfahm Chicken Full", price: "75" },
-                  { name: "Alfahm Chicken Half", price: "45" },
-                  { name: "Mandi Lamb", price: "85" },
-                  { name: "Kerala Fish Curry", price: "55" },
-                  { name: "Chicken Biryani", price: "42" },
-                  { name: "Mutton Biryani", price: "55" },
-                ]
-              },
-              {
-                value: "breads",
-                items: [
-                  { name: "Kerala Porotta", price: "8" },
-                  { name: "Arabic Khubz", price: "6" },
-                  { name: "Naan", price: "7" },
-                  { name: "Peshwari Naan", price: "9" },
-                ]
-              },
-              {
-                value: "curries",
-                items: [
-                  { name: "Beef Curry", price: "38" },
-                  { name: "Chicken Masala", price: "32" },
-                  { name: "Paneer Tikka Masala", price: "30" },
-                  { name: "Dal Tadka", price: "22" },
-                  { name: "Kerala Egg Roast", price: "25" },
-                ]
-              },
-              {
-                value: "drinks",
-                items: [
-                  { name: "Coconut Pale Shake", price: "18" },
-                  { name: "Kannur Cocktail", price: "16" },
-                  { name: "Mango Lassi", price: "14" },
-                  { name: "Masala Chai", price: "8" },
-                  { name: "Fresh Juice", price: "12" },
-                ]
-              }
-            ].map((category) => (
-              <TabsContent key={category.value} value={category.value} className="mt-0 animate-in fade-in duration-700">
-                <div className="space-y-8">
-                  {category.items.map((item, idx) => (
-                    <div key={idx} className="flex items-baseline justify-between group">
-                      <span className="text-xl font-serif text-foreground font-light">{item.name}</span>
-                      <div className="flex-1 border-b border-border border-dotted mx-6 opacity-30"></div>
-                      <span className="text-lg font-serif text-secondary font-light">{item.price} <span className="text-sm">zł</span></span>
-                    </div>
-                  ))}
-                </div>
-              </TabsContent>
-            ))}
-          </Tabs>
-        </div>
-      </section>
-
-      {/* Online Ordering Section */}
-      <section id="order" className="py-32 md:py-48 px-8 md:px-16 bg-card flex flex-col items-center">
-        <div className="inline-flex items-center space-x-3 border border-border px-6 py-2 mb-12 rounded-full">
-          <Clock size={14} className="text-primary" strokeWidth={1.5} />
-          <span className="text-xs uppercase tracking-[0.15em] text-secondary">30-45 min delivery</span>
-        </div>
-        <h2 className="text-4xl md:text-5xl font-serif text-foreground font-light mb-16 tracking-wide text-center">Enjoy at Home</h2>
-        <div className="flex flex-col sm:flex-row justify-center items-center space-y-6 sm:space-y-0 sm:space-x-8">
-          <a href="https://bolt.eu/food" target="_blank" rel="noopener noreferrer">
-            <button className="text-xs uppercase tracking-[0.2em] text-foreground border border-border px-12 py-5 hover:border-primary/50 hover:text-primary transition-colors min-w-[240px]">
-              Bolt Food
-            </button>
-          </a>
-          <a href="https://www.ubereats.com" target="_blank" rel="noopener noreferrer">
-            <button className="text-xs uppercase tracking-[0.2em] text-foreground border border-border px-12 py-5 hover:border-primary/50 hover:text-primary transition-colors min-w-[240px]">
-              Uber Eats
-            </button>
-          </a>
-        </div>
-      </section>
-
-      {/* Gallery Section */}
-      <section id="gallery" className="py-32 md:py-48 bg-background">
-        <div className="container mx-auto px-8 md:px-16 mb-24 text-center">
-          <h2 className="text-4xl md:text-5xl font-serif text-foreground font-light mb-8 tracking-wide">Atmosphere</h2>
-          <div className="h-[1px] w-12 bg-primary/40 mx-auto"></div>
-        </div>
-        
-        {/* Unequal Grid Layout */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-1 md:gap-2">
-          <div className="col-span-2 row-span-2 aspect-square md:aspect-auto overflow-hidden group relative">
-             <img src="/images/gallery-1.png" alt="Gallery" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
-             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
-          </div>
-          <div className="col-span-1 row-span-1 aspect-square overflow-hidden group relative">
-             <img src="/images/gallery-2.png" alt="Gallery" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
-             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
-          </div>
-          <div className="col-span-1 row-span-1 aspect-square overflow-hidden group relative">
-             <img src="/images/gallery-3.png" alt="Gallery" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
-             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
-          </div>
-          <div className="col-span-1 row-span-1 aspect-square overflow-hidden group relative">
-             <img src="/images/gallery-4.png" alt="Gallery" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
-             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
-          </div>
-          <div className="col-span-1 row-span-1 aspect-square overflow-hidden group relative">
-             <img src="/images/gallery-5.png" alt="Gallery" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
-             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
-          </div>
-        </div>
-      </section>
-
-      {/* Reviews Section */}
-      <section id="reviews" className="py-32 md:py-48 px-8 md:px-16 bg-card">
-        <div className="container mx-auto max-w-5xl">
-          <div className="text-center mb-24">
-            <h2 className="text-4xl md:text-5xl font-serif text-foreground font-light mb-8 tracking-wide">Guest Words</h2>
-            <div className="h-[1px] w-12 bg-primary/40 mx-auto"></div>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-24 gap-y-16">
-            {[
-              { name: "Karolina W.", text: "The best fusion food I have ever had in Poland. The Erachi Chore was incredibly fragrant and the service was impeccable." },
-              { name: "Ahmed M.", text: "Alfahm chicken reminds me of home. Perfectly grilled, perfectly seasoned. A hidden gem in this city." },
-              { name: "Monika J.", text: "The ambience is stunning — like being transported to another world. The Coconut Pale Shake is divine." },
-              { name: "Rafal K.", text: "Went for a work dinner and everyone was speechless. The Mezze Platter and Mandi Lamb were outstanding." }
-            ].map((review, i) => (
-              <div key={i} className="flex flex-col items-center text-center">
-                <p className="text-xl md:text-2xl font-serif text-secondary italic mb-8 font-light leading-relaxed">"{review.text}"</p>
-                <p className="text-sm uppercase tracking-[0.15em] text-foreground">— {review.name}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-32 md:py-48 px-8 md:px-16 bg-background border-t border-border">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-24">
-            <div className="space-y-16">
-              <div>
-                <h2 className="text-4xl md:text-5xl font-serif text-foreground font-light mb-8 tracking-wide">Visit Us</h2>
-                <div className="h-[1px] w-12 bg-primary/40"></div>
-              </div>
-              
-              <div className="space-y-12">
-                <div className="flex flex-col space-y-2">
-                  <p className="text-xs uppercase tracking-[0.15em] text-secondary mb-2">Location</p>
-                  <p className="text-xl font-serif text-foreground font-light">ul. Nowy Świat 12</p>
-                  <p className="text-xl font-serif text-foreground font-light">00-400 Warsaw, Poland</p>
-                </div>
-                
-                <div className="flex flex-col space-y-2">
-                  <p className="text-xs uppercase tracking-[0.15em] text-secondary mb-2">Hours</p>
-                  <p className="text-xl font-serif text-foreground font-light">Monday — Sunday</p>
-                  <p className="text-xl font-serif text-foreground font-light">12:00 – 22:00</p>
-                </div>
-
-                <div className="flex flex-col space-y-2">
-                  <p className="text-xs uppercase tracking-[0.15em] text-secondary mb-2">Contact</p>
-                  <p className="text-xl font-serif text-foreground font-light">+48 123 456 789</p>
-                  <p className="text-xl font-serif text-foreground font-light">info@kochikar.pl</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="h-[500px] lg:h-auto overflow-hidden">
-              <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d156388.35458578238!2d20.921787093750003!3d52.22967965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471ecc669a869f01%3A0x72f0be2a488aca76!2sWarsaw%2C%20Poland!5e0!3m2!1sen!2spl!4v1699000000000!5m2!1sen!2spl" 
-                width="100%" 
-                height="100%" 
-                style={{ border: 0 }} 
-                allowFullScreen={true} 
-                loading="lazy" 
-                referrerPolicy="no-referrer-when-downgrade"
-                className="grayscale-[80%] hover:grayscale-0 transition-all duration-700"
-              ></iframe>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-background py-12 px-8 md:px-16 border-t border-border">
-        <div className="container mx-auto max-w-6xl flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="flex items-center space-x-6">
-            <span className="text-lg font-serif tracking-[0.2em] text-foreground">KOCHIKAR</span>
-            <span className="hidden md:inline text-border">|</span>
-            <span className="text-sm font-serif italic text-secondary font-light">The Refined Taste of Two Worlds</span>
-          </div>
-          
-          <div className="flex items-center space-x-8">
-            <div className="flex space-x-6">
-              <a href="https://instagram.com/kochikar" target="_blank" rel="noopener noreferrer" className="text-secondary hover:text-primary transition-colors">
-                <Instagram size={18} strokeWidth={1.5} />
-              </a>
-              <a href="https://wa.me/48123456789" target="_blank" rel="noopener noreferrer" className="text-secondary hover:text-primary transition-colors">
-                <SiWhatsapp size={18} />
-              </a>
-            </div>
-            <span className="text-xs uppercase tracking-widest text-secondary/60">
-              &copy; 2024
-            </span>
-          </div>
-        </div>
-      </footer>
+      {/* Contact-grid mobile override */}
+      <style>{`
+        @media (max-width: 640px) {
+          .contact-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }
