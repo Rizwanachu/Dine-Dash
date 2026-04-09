@@ -1,0 +1,99 @@
+Build a modern, premium, fully responsive restaurant website for a Kerala–Arabic fusion restaurant called “Kochikar.”
+
+🎯 Brand Identity
+Style: Luxury yet warm fine dining
+Theme: Kerala × Arabian fusion
+Colors:
+Deep Brown (#3A1F14)
+Gold (#D4A55A)
+Cream (#F5E6C8)
+Fonts:
+Elegant serif for headings
+Clean sans-serif for body text
+🏠 Homepage (Hero Section)
+
+Create a visually stunning hero section with:
+
+Full-width background (food or restaurant ambience)
+Logo text: KOCHIKAR
+Tagline: “The Refined Taste of Two Worlds”
+CTA buttons:
+“View Menu”
+“Order Online”
+Smooth fade-in animations
+🍽️ Sections to Include
+1. About Section
+Short brand story (Kerala + Arabian fusion)
+Warm, premium tone
+2. Signature Menu Section
+
+Show featured items with cards:
+
+Kochi Special Erachi Chore
+Alfahm Chicken
+Kerala Porotta & Beef Fry
+Kannur Cocktail
+Coconut Pale Shake
+
+Each card should have:
+
+Image
+Name
+Short description
+3. Full Menu Page
+Categorized layout:
+Starters
+Main Course
+Breads
+Curries
+Drinks
+Clean grid or list UI
+Prices in zł
+Smooth scrolling
+4. Online Ordering Section
+Buttons linking to:
+Bolt Food
+Uber Eats
+Highlight “Fast Delivery Available”
+5. Gallery Section
+Grid of high-quality food and interior images
+Hover zoom effect
+6. Reviews Section
+Show customer reviews
+Star ratings UI
+Clean card layout
+7. Contact Section
+Location: Poland
+Google Maps embed
+Phone number
+Email
+Opening hours
+🎨 UI/UX Requirements
+Dark premium theme
+Gold accents for highlights
+Smooth animations (fade, hover, scroll)
+Mobile-first responsive design
+Fast loading
+Clean spacing and typography
+⚙️ Technical Requirements
+Use HTML, CSS, and JavaScript
+No heavy frameworks (keep it lightweight)
+SEO optimized:
+Meta title: “Kochikar Kerala Arabian Restaurant Poland”
+Meta description
+Add favicon
+Optimize images
+💡 Extra Features (Important)
+Sticky navbar
+Smooth scrolling navigation
+Floating “Order Now” button
+Instagram link integration
+WhatsApp contact button
+🔥 Output Goal
+
+The final website should look like:
+
+A 5-star restaurant website
+Premium, elegant, modern
+Ready for real business use
+Suitable for desktop and mobile
