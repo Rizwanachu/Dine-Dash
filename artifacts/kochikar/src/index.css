@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -50,83 +50,72 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* LIGHT MODE */
 :root {
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .06);
 
-  /* Automatic computation of border around primary / danger buttons */
-  --opaque-button-border-intensity: -8; /* In terms of percentages */
-
-  /* Backgrounds applied on top of other backgrounds when hovered/active */
-  --elevate-1: rgba(255,255,255, .05);
-  --elevate-2: rgba(255,255,255, .10);
-
-  /* Deep Brown: #3A1F14 */
-  --background: 17 51% 16%;
+  --background: 60 20% 99%;
+  --foreground: 0 0% 10%;
   
-  /* Cream: #F5E6C8 */
-  --foreground: 39 71% 87%;
-
-  /* Gold: #D4A55A */
-  --border: 36 55% 59%;
-
-  --card: 17 51% 12%;
-  --card-foreground: 39 71% 87%;
-  --card-border: 17 51% 25%;
-
-  --sidebar: 17 51% 12%;
-  --sidebar-foreground: 39 71% 87%;
-  --sidebar-border: 17 51% 25%;
-  --sidebar-primary: 36 55% 59%;
-  --sidebar-primary-foreground: 17 51% 16%;
-  --sidebar-accent: 17 51% 20%;
-  --sidebar-accent-foreground: 39 71% 87%;
-  --sidebar-ring: 36 55% 59%;
-
-  --popover: 17 51% 12%;
-  --popover-foreground: 39 71% 87%;
-  --popover-border: 17 51% 25%;
-
-  /* Gold */
-  --primary: 36 55% 59%;
-  --primary-foreground: 17 51% 16%;
-
-  /* Secondary: slightly darker cream #C4B89A */
-  --secondary: 43 27% 68%;
-  --secondary-foreground: 17 51% 16%;
-
-  --muted: 17 51% 20%;
-  --muted-foreground: 43 27% 68%;
-
-  --accent: 17 51% 20%;
-  --accent-foreground: 39 71% 87%;
-
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 100%;
-
-  --input: 17 51% 25%;
-  --ring: 36 55% 59%;
+  --card: 40 17% 96%;
+  --card-foreground: 0 0% 10%;
+  --card-border: 35 20% 88%;
   
-  --chart-1: 36 55% 59%;
-  --chart-2: 43 27% 68%;
-  --chart-3: 17 51% 30%;
-  --chart-4: 17 51% 40%;
-  --chart-5: 39 71% 87%;
+  --border: 35 20% 88%;
+  
+  --primary: 42 62% 44%;
+  --primary-foreground: 60 20% 99%;
+  
+  --secondary: 0 0% 42%;
+  --secondary-foreground: 60 20% 99%;
+  
+  --muted: 40 15% 94%;
+  --muted-foreground: 0 0% 42%;
+  
+  --accent: 40 15% 94%;
+  --accent-foreground: 0 0% 10%;
+  
+  --popover: 60 20% 99%;
+  --popover-foreground: 0 0% 10%;
+  --popover-border: 35 20% 88%;
+  
+  --input: 35 20% 88%;
+  --ring: 42 62% 44%;
+  
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 60 20% 99%;
+  
+  --sidebar: 60 20% 99%;
+  --sidebar-foreground: 0 0% 10%;
+  --sidebar-border: 35 20% 88%;
+  --sidebar-primary: 42 62% 44%;
+  --sidebar-primary-foreground: 60 20% 99%;
+  --sidebar-accent: 40 15% 94%;
+  --sidebar-accent-foreground: 0 0% 10%;
+  --sidebar-ring: 42 62% 44%;
+  
+  --chart-1: 42 62% 44%;
+  --chart-2: 42 62% 44%;
+  --chart-3: 42 62% 44%;
+  --chart-4: 42 62% 44%;
+  --chart-5: 42 62% 44%;
 
-  --app-font-sans: 'Lato', sans-serif;
-  --app-font-serif: 'Playfair Display', serif;
+  --app-font-sans: 'Jost', sans-serif;
+  --app-font-serif: 'Cormorant Garamond', serif;
   --app-font-mono: Menlo, monospace;
-  --radius: .5rem; 
+  --radius: 0rem; 
 
-  --shadow-2xs: 0px 2px 0px 0px hsl(17 51% 10% / 0.2);
-  --shadow-xs: 0px 2px 0px 0px hsl(17 51% 10% / 0.2);
-  --shadow-sm: 0px 2px 0px 0px hsl(17 51% 10% / 0.2), 0px 1px 2px -1px hsl(17 51% 10% / 0.4);
-  --shadow: 0px 2px 0px 0px hsl(17 51% 10% / 0.2), 0px 1px 2px -1px hsl(17 51% 10% / 0.4);
-  --shadow-md: 0px 2px 0px 0px hsl(17 51% 10% / 0.2), 0px 2px 4px -1px hsl(17 51% 10% / 0.4);
-  --shadow-lg: 0px 2px 0px 0px hsl(17 51% 10% / 0.2), 0px 4px 6px -1px hsl(17 51% 10% / 0.4);
-  --shadow-xl: 0px 2px 0px 0px hsl(17 51% 10% / 0.2), 0px 8px 10px -1px hsl(17 51% 10% / 0.4);
-  --shadow-2xl: 0px 2px 0px 0px hsl(17 51% 10% / 0.2);
+  --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 10% / 0.05);
+  --shadow-xs: 0px 2px 0px 0px hsl(0 0% 10% / 0.05);
+  --shadow-sm: 0px 2px 0px 0px hsl(0 0% 10% / 0.05), 0px 1px 2px -1px hsl(0 0% 10% / 0.1);
+  --shadow: 0px 2px 0px 0px hsl(0 0% 10% / 0.05), 0px 1px 2px -1px hsl(0 0% 10% / 0.1);
+  --shadow-md: 0px 2px 0px 0px hsl(0 0% 10% / 0.05), 0px 2px 4px -1px hsl(0 0% 10% / 0.1);
+  --shadow-lg: 0px 2px 0px 0px hsl(0 0% 10% / 0.05), 0px 4px 6px -1px hsl(0 0% 10% / 0.1);
+  --shadow-xl: 0px 2px 0px 0px hsl(0 0% 10% / 0.05), 0px 8px 10px -1px hsl(0 0% 10% / 0.1);
+  --shadow-2xl: 0px 2px 0px 0px hsl(0 0% 10% / 0.05);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -147,7 +136,7 @@
 }
 
 .dark {
-  /* Using same colors as default since design is dark by default */
+  /* Using same colors as default since design is minimal luxury light by default */
 }
 
 @layer base {
@@ -161,7 +150,7 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-semibold;
+    @apply font-serif font-light;
   }
 }
 
