@@ -329,12 +329,12 @@ export default function Home() {
           </div>
           <h2 className="text-4xl md:text-6xl font-serif text-primary mb-12">Order Online</h2>
           <div className="flex flex-col sm:flex-row justify-center items-center space-y-6 sm:space-y-0 sm:space-x-8">
-            <a href="#" className="w-full sm:w-auto">
+            <a href="https://bolt.eu/food" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
               <Button size="lg" className="w-full bg-[#34D186] text-black hover:bg-[#2DB875] text-xl px-12 py-8 rounded-none font-bold">
                 Order on Bolt Food
               </Button>
             </a>
-            <a href="#" className="w-full sm:w-auto">
+            <a href="https://www.ubereats.com" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
               <Button size="lg" className="w-full bg-[#06C167] text-white hover:bg-[#05A355] text-xl px-12 py-8 rounded-none font-bold">
                 Order on Uber Eats
               </Button>
